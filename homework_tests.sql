@@ -1,0 +1,21 @@
+-- Connect as HOMEWORKU and run with Run Script (F5).
+-- SELECT test: should return the seeded row.
+SELECT * FROM HW_OWNER.ROLE_DEMO ORDER BY DEMO_ID;
+
+-- DML tests use the table-level privileges conveyed by HOMEWORK_ROLE.
+INSERT INTO HW_OWNER.ROLE_DEMO (DEMO_ID, NOTE, AMOUNT)
+VALUES (99, 'Temporary role test', 1);
+UPDATE HW_OWNER.ROLE_DEMO SET AMOUNT = 2 WHERE DEMO_ID = 99;
+DELETE FROM HW_OWNER.ROLE_DEMO WHERE DEMO_ID = 99;
+ROLLBACK;
+
+-- Check that the demonstration row remains the same.
+SELECT * FROM HW_OWNER.ROLE_DEMO ORDER BY DEMO_ID;
+
+-- Check schema contents and sample transaction categories.
+SELECT TABLE_NAME FROM USER_TABLES ORDER BY TABLE_NAME;
+SELECT TRANSACTION_TYPE, COUNT(*) AS ROW_COUNT
+FROM BANK_TRANSACTION
+GROUP BY TRANSACTION_TYPE
+ORDER BY TRANSACTION_TYPE;
+

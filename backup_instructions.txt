@@ -1,0 +1,13 @@
+# نسخ احتياطي للبيانات الوصفية فقط (Oracle Data Pump)
+
+أُنشئت النسخة النهائية بعد بناء مخطط `HOMEWORKU` على `HOMEWORKTS`. الملف هو `homeworku_metadata_HOMEWORKTS_20261213.dmp` وسجل العملية هو `homeworku_metadata_HOMEWORKTS_20261213.log`.
+
+لإعادة إنشاء تصدير أحدث:
+
+1. تحقق من الدليل: `SELECT DIRECTORY_NAME, DIRECTORY_PATH FROM DBA_DIRECTORIES WHERE DIRECTORY_NAME='DATA_PUMP_DIR';`
+2. شغّل Data Pump داخل الحاوية وأدخل كلمة مرور SYSTEM عند المطالبة، دون تضمينها في سطر الأمر:
+   `docker exec -it oracle11 expdp SYSTEM@XE SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homework_metadata.dmp LOGFILE=homework_metadata.log`
+3. تحقق من ظهور `Job ... successfully completed` في الناتج. ملف `.dmp` يحوي تعريفات الكائنات دون صفوفها، وملف `.log` يسجل العملية.
+4. الدليل الفعلي داخل الحاوية هو `/u01/app/oracle/admin/XE/dpdump/`. يمكن نسخ النتائج إلى مجلد المشروع عبر `docker cp oracle11:/u01/app/oracle/admin/XE/dpdump/homework_metadata.dmp .`، وكرّر الأمر لملف `.log`.
+
+
