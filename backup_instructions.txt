@@ -1,13 +1,39 @@
-# نسخ احتياطي للبيانات الوصفية فقط (Oracle Data Pump)
+# البند 8: نسخة احتياطية لكامل عناصر الحساب HOMEWORKU دون بيانات الجداول
 
-أُنشئت النسخة النهائية بعد بناء مخطط `HOMEWORKU` على `HOMEWORKTS`. الملف هو `homeworku_metadata_HOMEWORKTS_20261213.dmp` وسجل العملية هو `homeworku_metadata_HOMEWORKTS_20261213.log`.
+الأداة: Oracle Data Pump (expdp)، مع الخيار CONTENT=METADATA_ONLY.
+خذ النسخة في آخر المشروع، بعد تشغيل المحورين الأول والثاني، حتى تشمل
+الجداول والقيود والفهارس والـ Triggers والإجراءات والحزم والـ Sequences.
 
-لإعادة إنشاء تصدير أحدث:
+## التعليمة المطلوبة
 
-1. تحقق من الدليل: `SELECT DIRECTORY_NAME, DIRECTORY_PATH FROM DBA_DIRECTORIES WHERE DIRECTORY_NAME='DATA_PUMP_DIR';`
-2. شغّل Data Pump داخل الحاوية وأدخل كلمة مرور SYSTEM عند المطالبة، دون تضمينها في سطر الأمر:
-   `docker exec -it oracle11 expdp SYSTEM@XE SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homework_metadata.dmp LOGFILE=homework_metadata.log`
-3. تحقق من ظهور `Job ... successfully completed` في الناتج. ملف `.dmp` يحوي تعريفات الكائنات دون صفوفها، وملف `.log` يسجل العملية.
-4. الدليل الفعلي داخل الحاوية هو `/u01/app/oracle/admin/XE/dpdump/`. يمكن نسخ النتائج إلى مجلد المشروع عبر `docker cp oracle11:/u01/app/oracle/admin/XE/dpdump/homework_metadata.dmp .`، وكرّر الأمر لملف `.log`.
+expdp SYSTEM@XE SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_metadata.log REUSE_DUMPFILES=Y
 
+- SCHEMAS=HOMEWORKU        : كل كائنات هذا الحساب فقط.
+- CONTENT=METADATA_ONLY    : تعريفات الكائنات (DDL) دون أي صف من البيانات.
+- DIRECTORY=DATA_PUMP_DIR  : كائن Directory في أوراكل يشير إلى مجلد على القرص.
+- DUMPFILE / LOGFILE       : ملف النسخة وملف سجل العملية (الـ log المطلوب في التقرير).
+- REUSE_DUMPFILES=Y        : يستبدل الملف إن كان موجوداً من تشغيل سابق.
 
+## خطوات التنفيذ (أوراكل داخل حاوية Docker اسمها oracle11)
+
+1. شغّل الأمر داخل الحاوية، وأدخل كلمة مرور SYSTEM عندما تُطلب (لا تكتبها في الأمر):
+   docker exec -it oracle11 expdp SYSTEM@XE SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_metadata.log REUSE_DUMPFILES=Y
+
+2. تحقق من السطر الأخير في الخرج:
+   Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed
+
+   وتحقق من أن السجل لا يحوي أي سطر من نوع ". . exported ... rows".
+   هذه الأسطر تظهر فقط عند تصدير البيانات، فغيابها يثبت أن النسخة دون بيانات.
+
+3. انسخ الملفين من الحاوية إلى مجلد المشروع:
+   docker cp oracle11:/u01/app/oracle/admin/XE/dpdump/homeworku_metadata.dmp .
+   docker cp oracle11:/u01/app/oracle/admin/XE/dpdump/homeworku_metadata.log .
+
+   للتأكد من مسار الدليل:
+   SELECT DIRECTORY_NAME, DIRECTORY_PATH FROM DBA_DIRECTORIES WHERE DIRECTORY_NAME = 'DATA_PUMP_DIR';
+
+## الاسترجاع (للتوضيح في المقابلة)
+
+impdp SYSTEM@XE SCHEMAS=HOMEWORKU DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_import.log
+
+يعيد إنشاء الكائنات فارغة. ولإنشائها في حساب آخر يُضاف REMAP_SCHEMA=HOMEWORKU:NEW_USER.

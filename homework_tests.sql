@@ -12,6 +12,18 @@ ROLLBACK;
 -- Check that the demonstration row remains the same.
 SELECT * FROM HW_OWNER.ROLE_DEMO ORDER BY DEMO_ID;
 
+-- Index test: CREATE ANY INDEX (from HOMEWORK_ROLE) allows an index on
+-- another account's table. The index belongs to HOMEWORKU, so it can drop it.
+CREATE INDEX IX_ROLE_DEMO_NOTE ON HW_OWNER.ROLE_DEMO (NOTE);
+SELECT OWNER, INDEX_NAME, TABLE_OWNER, TABLE_NAME
+FROM ALL_INDEXES
+WHERE INDEX_NAME = 'IX_ROLE_DEMO_NOTE';
+DROP INDEX IX_ROLE_DEMO_NOTE;
+
+-- Privileges this session really has (direct + through the role).
+SELECT * FROM SESSION_PRIVS ORDER BY PRIVILEGE;
+SELECT * FROM SESSION_ROLES;
+
 -- Check schema contents and sample transaction categories.
 SELECT TABLE_NAME FROM USER_TABLES ORDER BY TABLE_NAME;
 SELECT TRANSACTION_TYPE, COUNT(*) AS ROW_COUNT

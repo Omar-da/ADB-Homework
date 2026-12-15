@@ -35,15 +35,30 @@ CREATE USER HW_OWNER IDENTIFIED BY "Replace_Owner_Password_1!"
   TEMPORARY TABLESPACE TEMP
   QUOTA 10M ON USERS;
 GRANT CREATE SESSION, CREATE TABLE TO HW_OWNER;
+-- Demonstration table owned by another account (HW_OWNER).
+CREATE TABLE HW_OWNER.ROLE_DEMO (
+  DEMO_ID NUMBER CONSTRAINT PK_ROLE_DEMO PRIMARY KEY,
+  NOTE VARCHAR2(100) NOT NULL,
+  AMOUNT NUMBER(10,2) DEFAULT 0 NOT NULL
+);
+INSERT INTO HW_OWNER.ROLE_DEMO (DEMO_ID, NOTE, AMOUNT)
+VALUES (1, 'Initial test row', 25.00);
+COMMIT;
+
+-- The role: connect + create indexes + SELECT and DML on HW_OWNER.ROLE_DEMO.
+-- Oracle has no "CREATE INDEX" system privilege: an index on your own table
+-- needs nothing extra, and an index on another account's table needs
+-- CREATE ANY INDEX. The object privilege INDEX ON <table> does not work when
+-- it comes through a role, so CREATE ANY INDEX is used here.
 CREATE ROLE HOMEWORK_ROLE;
-GRANT CREATE SESSION TO HOMEWORK_ROLE;
+GRANT CREATE SESSION, CREATE ANY INDEX TO HOMEWORK_ROLE;
+GRANT SELECT, INSERT, UPDATE, DELETE ON HW_OWNER.ROLE_DEMO TO HOMEWORK_ROLE;
 GRANT HOMEWORK_ROLE TO HOMEWORKU;
 
--- 7) Force a redo log switch and inspect V$LOG/V$LOGFILE with verify.sql.
-ALTER SYSTEM SWITCH LOGFILE;
+-- 7) The redo log switch is in verify.sql, between two status queries,
+--    so the report shows the state before and after the switch.
 
--- After completing the schema and tests, expire the temporary HOMEWORKU
--- password and lock HW_OWNER if this is a dedicated exercise database:
+-- Optional, at the very end of the project (not needed for the assignment):
 -- ALTER USER HOMEWORKU PASSWORD EXPIRE;
 -- ALTER USER HW_OWNER ACCOUNT LOCK;
 
