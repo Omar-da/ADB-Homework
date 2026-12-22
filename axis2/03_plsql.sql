@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Axis 2 - Active databases and PL/SQL
 -- Step 3: run as HOMEWORKU with Run Script (F5), after 02_test_data.sql.
--- Written for Oracle 11g XE: 11g has no JSON functions, so the audit JSON
+-- Written for Oracle 11g (tested on 11.2.0.4 EE): 11g has no JSON functions, so the audit JSON
 -- is built by hand (AUDIT_PKG.JV).
 -- =====================================================================
 

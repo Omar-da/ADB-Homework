@@ -6,18 +6,19 @@
 
 ## التعليمة المطلوبة
 
-expdp SYSTEM@XE SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_metadata.log REUSE_DUMPFILES=Y
+expdp SYSTEM SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_metadata.log REUSE_DUMPFILES=Y
 
+- SYSTEM                   : اتصال محلي داخل الحاوية (ORACLE_SID=EE)، وتُطلب كلمة المرور بعده.
 - SCHEMAS=HOMEWORKU        : كل كائنات هذا الحساب فقط.
 - CONTENT=METADATA_ONLY    : تعريفات الكائنات (DDL) دون أي صف من البيانات.
 - DIRECTORY=DATA_PUMP_DIR  : كائن Directory في أوراكل يشير إلى مجلد على القرص.
 - DUMPFILE / LOGFILE       : ملف النسخة وملف سجل العملية (الـ log المطلوب في التقرير).
 - REUSE_DUMPFILES=Y        : يستبدل الملف إن كان موجوداً من تشغيل سابق.
 
-## خطوات التنفيذ (أوراكل داخل حاوية Docker اسمها oracle11)
+## خطوات التنفيذ (Oracle 11g EE داخل حاوية Docker اسمها oracle11g-ee)
 
 1. شغّل الأمر داخل الحاوية، وأدخل كلمة مرور SYSTEM عندما تُطلب (لا تكتبها في الأمر):
-   docker exec -it oracle11 expdp SYSTEM@XE SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_metadata.log REUSE_DUMPFILES=Y
+   docker exec -it -u oracle oracle11g-ee expdp SYSTEM SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_metadata.log REUSE_DUMPFILES=Y
 
 2. تحقق من السطر الأخير في الخرج:
    Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed
@@ -26,14 +27,14 @@ expdp SYSTEM@XE SCHEMAS=HOMEWORKU CONTENT=METADATA_ONLY DIRECTORY=DATA_PUMP_DIR 
    هذه الأسطر تظهر فقط عند تصدير البيانات، فغيابها يثبت أن النسخة دون بيانات.
 
 3. انسخ الملفين من الحاوية إلى مجلد المشروع:
-   docker cp oracle11:/u01/app/oracle/admin/XE/dpdump/homeworku_metadata.dmp .
-   docker cp oracle11:/u01/app/oracle/admin/XE/dpdump/homeworku_metadata.log .
+   docker cp oracle11g-ee:/u01/app/oracle/admin/EE/dpdump/homeworku_metadata.dmp .
+   docker cp oracle11g-ee:/u01/app/oracle/admin/EE/dpdump/homeworku_metadata.log .
 
    للتأكد من مسار الدليل:
    SELECT DIRECTORY_NAME, DIRECTORY_PATH FROM DBA_DIRECTORIES WHERE DIRECTORY_NAME = 'DATA_PUMP_DIR';
 
 ## الاسترجاع (للتوضيح في المقابلة)
 
-impdp SYSTEM@XE SCHEMAS=HOMEWORKU DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_import.log
+impdp SYSTEM SCHEMAS=HOMEWORKU DIRECTORY=DATA_PUMP_DIR DUMPFILE=homeworku_metadata.dmp LOGFILE=homeworku_import.log
 
 يعيد إنشاء الكائنات فارغة. ولإنشائها في حساب آخر يُضاف REMAP_SCHEMA=HOMEWORKU:NEW_USER.

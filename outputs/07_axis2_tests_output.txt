@@ -1,0 +1,165 @@
+﻿Q1 update -> EXPECTED ERROR: ORA-20001: Transaction 1 cannot be changed or deleted (accounting integrity). Record a new reversing transaction instead.
+ORA-06512: at "HOMEWORKU.TRG_TX_NO_CHANGE", line
+2
+ORA-04088: error during execution of trigger 'HOMEWORKU.TRG_TX_NO_CHANGE'
+
+PL/SQL procedure successfully completed.
+
+Q1 delete -> EXPECTED ERROR: ORA-20001: Transaction 1 cannot be changed or deleted (accounting integrity). Record a new reversing transaction instead.
+ORA-06512: at "HOMEWORKU.TRG_TX_NO_CHANGE", line
+2
+ORA-04088: error during execution of trigger 'HOMEWORKU.TRG_TX_NO_CHANGE'
+
+PL/SQL procedure successfully completed.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+      1001	 5000
+      1002	    0
+      1004	  100
+
+3 rows selected.
+
+Q3 deposit / withdrawal / transfers -> OK
+
+PL/SQL procedure successfully completed.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+      1001	 3200
+      1002	 2000
+      1004	  100
+
+3 rows selected.
+
+Q3 overdraft -> EXPECTED ERROR: ORA-20012: Insufficient balance in account 1004: balance 100, requested 500.
+ORA-06512: at "HOMEWORKU.TRG_TX_APPLY", line 25
+ORA-04088: error during execution of
+trigger 'HOMEWORKU.TRG_TX_APPLY'
+
+PL/SQL procedure successfully completed.
+
+Q3 self transfer -> EXPECTED ERROR: ORA-20015: Sender and receiver must be different accounts.
+ORA-06512: at "HOMEWORKU.TRG_TX_APPLY", line 39
+ORA-04088: error during execution of trigger
+'HOMEWORKU.TRG_TX_APPLY'
+
+PL/SQL procedure successfully completed.
+
+Q4 two payments -> OK
+
+PL/SQL procedure successfully completed.
+
+
+PAYMENT_ID    LOAN_ID CUSTOMER_ID ACCOUNT_ID PAYMENT_AMOUNT   LATE_FEE REMAINING_BALANCE PAYMENT_STATUS
+---------- ---------- ----------- ---------- -------------- ---------- ----------------- --------------------
+       100	    2		5	1002	       1000			    2000 PAID
+       101	    2		5	1002		500	    25		    1500 LATE
+
+2 rows selected.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+      1002	  475
+
+1 row selected.
+
+Q4 payment without money -> EXPECTED ERROR: ORA-20026: Insufficient balance in account 1002: balance 475, installment + late fee 1000.
+ORA-06512: at "HOMEWORKU.TRG_LOAN_PAYMENT_APPLY", line
+50
+ORA-04088: error during execution of trigger 'HOMEWORKU.TRG_LOAN_PAYMENT_APPLY'
+
+PL/SQL procedure successfully completed.
+
+Q4 overpayment -> EXPECTED ERROR: ORA-20025: Payment 9999 is larger than the remaining balance 1500.
+ORA-06512: at "HOMEWORKU.TRG_LOAN_PAYMENT_APPLY", line 40
+ORA-04088: error during execution of
+trigger 'HOMEWORKU.TRG_LOAN_PAYMENT_APPLY'
+
+PL/SQL procedure successfully completed.
+
+Q4 foreign account -> EXPECTED ERROR: ORA-20023: Account 1001 does not belong to customer 5.
+ORA-06512: at "HOMEWORKU.TRG_LOAN_PAYMENT_APPLY", line 31
+ORA-04088: error during execution of trigger
+'HOMEWORKU.TRG_LOAN_PAYMENT_APPLY'
+
+PL/SQL procedure successfully completed.
+
+Q2 positive balance -> EXPECTED ERROR: ORA-20002: Account 1001 cannot be deleted: its balance is still 3200.
+ORA-06512: at "HOMEWORKU.TRG_ACCOUNT_NO_DELETE", line 5
+ORA-04088: error during execution
+of trigger 'HOMEWORKU.TRG_ACCOUNT_NO_DELETE'
+
+PL/SQL procedure successfully completed.
+
+Q2 unpaid loan -> EXPECTED ERROR: ORA-20003: Account 1002 cannot be deleted: its owner still has 1 unpaid loan(s).
+ORA-06512: at "HOMEWORKU.TRG_ACCOUNT_NO_DELETE", line 19
+ORA-04088: error during
+execution of trigger 'HOMEWORKU.TRG_ACCOUNT_NO_DELETE'
+
+PL/SQL procedure successfully completed.
+
+Q2 empty account without loans -> OK, deleted
+
+PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+
+Commit complete.
+
+
+TABLE_NAME	     OPERAT    CHANGES
+-------------------- ------ ----------
+ACCOUNT 	     DELETE	     1
+ACCOUNT 	     UPDATE	     8
+BANK_TRANSACTION     INSERT	     4
+CUSTOMER_ACCOUNT     DELETE	     1
+LOAN_PAYMENT	     INSERT	     2
+
+5 rows selected.
+
+
+OPERAT RECORD_ID
+------ ----------
+OLD_VALUES
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DELETE 1003
+{"ACCOUNT_ID":1003,"ACCOUNT_NUMBER":"DEMO-ACC-1003","ACCOUNT_TYPE":"CHECKING","BALANCE":0,"OPENING_DATE":"2026-03-05T00:00:00","BRANCH_ID":2}
+
+
+1 row selected.
+
+
+  AUDIT_ID OPERAT CHANGED_AT		  DB_USER    OLD_BALANCE NEW_BALANCE OLD_VALUES 						  NEW_VALUES
+---------- ------ ----------------------- ---------- ----------- ----------- ------------------------------------------------------------ ------------------------------------------------------------
+	18 UPDATE 2026-12-22 15:08:53.724 HOMEWORKU  3200	 3200	     {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT
+									     _TYPE":"CHECKING","BALANCE":3200,"OPENING_DATE":"2026-01-20T _TYPE":"PREMIUM","BALANCE":3200,"OPENING_DATE":"2026-01-20T0
+									     00:00:00","BRANCH_ID":1}					  0:00:00","BRANCH_ID":1}
+
+	 8 UPDATE 2026-12-22 15:08:53.502 HOMEWORKU  3500	 3200	     {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT
+									     _TYPE":"CHECKING","BALANCE":3500,"OPENING_DATE":"2026-01-20T _TYPE":"CHECKING","BALANCE":3200,"OPENING_DATE":"2026-01-20T
+									     00:00:00","BRANCH_ID":1}					  00:00:00","BRANCH_ID":1}
+
+	 6 UPDATE 2026-12-22 15:08:53.501 HOMEWORKU  5500	 3500	     {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT
+									     _TYPE":"CHECKING","BALANCE":5500,"OPENING_DATE":"2026-01-20T _TYPE":"CHECKING","BALANCE":3500,"OPENING_DATE":"2026-01-20T
+									     00:00:00","BRANCH_ID":1}					  00:00:00","BRANCH_ID":1}
+
+  AUDIT_ID OPERAT CHANGED_AT		  DB_USER    OLD_BALANCE NEW_BALANCE OLD_VALUES 						  NEW_VALUES
+---------- ------ ----------------------- ---------- ----------- ----------- ------------------------------------------------------------ ------------------------------------------------------------
+
+	 3 UPDATE 2026-12-22 15:08:53.498 HOMEWORKU  6000	 5500	     {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT
+									     _TYPE":"CHECKING","BALANCE":6000,"OPENING_DATE":"2026-01-20T _TYPE":"CHECKING","BALANCE":5500,"OPENING_DATE":"2026-01-20T
+									     00:00:00","BRANCH_ID":1}					  00:00:00","BRANCH_ID":1}
+
+	 1 UPDATE 2026-12-22 15:08:53.492 HOMEWORKU  5000	 6000	     {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT {"ACCOUNT_ID":1001,"ACCOUNT_NUMBER":"DEMO-ACC-1001","ACCOUNT
+									     _TYPE":"CHECKING","BALANCE":5000,"OPENING_DATE":"2026-01-20T _TYPE":"CHECKING","BALANCE":6000,"OPENING_DATE":"2026-01-20T
+									     00:00:00","BRANCH_ID":1}					  00:00:00","BRANCH_ID":1}
+
+
+5 rows selected.
+

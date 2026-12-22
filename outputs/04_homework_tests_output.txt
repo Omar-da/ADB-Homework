@@ -1,0 +1,101 @@
+﻿
+   DEMO_ID
+----------
+NOTE
+--------------------------------------------------------------------------------
+    AMOUNT
+----------
+	 1
+Initial test row
+	25
+
+
+1 row selected.
+
+
+1 row created.
+
+
+1 row updated.
+
+
+1 row deleted.
+
+
+Rollback complete.
+
+
+   DEMO_ID
+----------
+NOTE
+--------------------------------------------------------------------------------
+    AMOUNT
+----------
+	 1
+Initial test row
+	25
+
+
+1 row selected.
+
+
+Index created.
+
+
+OWNER			       INDEX_NAME
+------------------------------ ------------------------------
+TABLE_OWNER		       TABLE_NAME
+------------------------------ ------------------------------
+HOMEWORKU		       IX_ROLE_DEMO_NOTE
+HW_OWNER		       ROLE_DEMO
+
+
+1 row selected.
+
+
+Index dropped.
+
+
+PRIVILEGE
+----------------------------------------
+CREATE ANY INDEX
+CREATE PROCEDURE
+CREATE SEQUENCE
+CREATE SESSION
+CREATE TABLE
+CREATE TRIGGER
+
+6 rows selected.
+
+
+ROLE
+------------------------------
+HOMEWORK_ROLE
+
+1 row selected.
+
+
+TABLE_NAME
+------------------------------
+ACCOUNT
+BANK_TRANSACTION
+BRANCH
+CARD
+CUSTOMER
+CUSTOMER_ACCOUNT
+EMPLOYEE
+EXTERNAL_CUSTOMER
+LOAN
+LOAN_PAYMENT
+
+10 rows selected.
+
+
+TRANSACTION_TYPE      ROW_COUNT
+-------------------- ----------
+DEPOSIT 		      1
+TRANSFER		      1
+WITHDRAWAL		      1
+
+3 rows selected.
+

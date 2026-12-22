@@ -1,0 +1,79 @@
+﻿
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Function created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Procedure created.
+
+
+Trigger created.
+
+
+Procedure created.
+
+
+Table created.
+
+
+Index created.
+
+
+Package created.
+
+
+Package body created.
+
+
+Trigger created.
+
+
+PL/SQL procedure successfully completed.
+
+
+OBJECT_TYPE	    OBJECT_NAME 		   STATUS
+------------------- ------------------------------ -------
+FUNCTION	    F_LOAN_REMAINING		   VALID
+PACKAGE 	    AUDIT_PKG			   VALID
+PACKAGE BODY	    AUDIT_PKG			   VALID
+PROCEDURE	    P_MAKE_TRANSACTION		   VALID
+PROCEDURE	    P_PAY_LOAN			   VALID
+SEQUENCE	    SEQ_AUDIT_LOG		   VALID
+SEQUENCE	    SEQ_LOAN_PAYMENT		   VALID
+SEQUENCE	    SEQ_TRANSACTION		   VALID
+TRIGGER 	    TRG_ACCOUNT_NO_DELETE	   VALID
+TRIGGER 	    TRG_AUD_ACCOUNT		   VALID
+TRIGGER 	    TRG_AUD_BANK_TRANSACTION	   VALID
+
+OBJECT_TYPE	    OBJECT_NAME 		   STATUS
+------------------- ------------------------------ -------
+TRIGGER 	    TRG_AUD_BRANCH		   VALID
+TRIGGER 	    TRG_AUD_CARD		   VALID
+TRIGGER 	    TRG_AUD_CUSTOMER		   VALID
+TRIGGER 	    TRG_AUD_CUSTOMER_ACCOUNT	   VALID
+TRIGGER 	    TRG_AUD_EMPLOYEE		   VALID
+TRIGGER 	    TRG_AUD_EXTERNAL_CUSTOMER	   VALID
+TRIGGER 	    TRG_AUD_LOAN		   VALID
+TRIGGER 	    TRG_AUD_LOAN_PAYMENT	   VALID
+TRIGGER 	    TRG_LOAN_PAYMENT_APPLY	   VALID
+TRIGGER 	    TRG_TX_APPLY		   VALID
+TRIGGER 	    TRG_TX_NO_CHANGE		   VALID
+
+22 rows selected.
+

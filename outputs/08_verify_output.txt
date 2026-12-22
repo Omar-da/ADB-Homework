@@ -1,0 +1,121 @@
+﻿
+TABLESPACE_NAME CONTENTS  TOTAL_SIZE_MB FILE_NAME					   FILE_SIZE_MB
+--------------- --------- ------------- -------------------------------------------------- ------------
+HOMEWORKTS	PERMANENT	   1000 /u01/app/oracle/oradata/EE/homework01.dbf		    400
+HOMEWORKTS	PERMANENT	   1000 /u01/app/oracle/oradata/EE/homework02.dbf		    300
+HOMEWORKTS	PERMANENT	   1000 /u01/app/oracle/oradata/EE/homework03.dbf		    300
+SYSAUX		PERMANENT	    490 /u01/app/oracle/oradata/EE/sysaux01.dbf 		    490
+SYSTEM		PERMANENT	    740 /u01/app/oracle/oradata/EE/system01.dbf 		    740
+TEMP		TEMPORARY	     29 /u01/app/oracle/oradata/EE/temp01.dbf			     29
+UNDOTBS1	UNDO		     70 /u01/app/oracle/oradata/EE/undotbs01.dbf		     70
+USERS		PERMANENT	      5 /u01/app/oracle/oradata/EE/users01.dbf			      5
+
+8 rows selected.
+
+
+TABLESPACE_NAME FILE_NAME					   CURRENT_MB AUT NEXT_INCREMENT_MB FILE_MAX_MB
+--------------- -------------------------------------------------- ---------- --- ----------------- -----------
+HOMEWORKTS	/u01/app/oracle/oradata/EE/homework01.dbf		  400 YES		 10	    800
+HOMEWORKTS	/u01/app/oracle/oradata/EE/homework02.dbf		  300 YES		 10	    600
+HOMEWORKTS	/u01/app/oracle/oradata/EE/homework03.dbf		  300 YES		 10	    600
+
+3 rows selected.
+
+
+TABLESPACE_NAME ALLOCATED_TOTAL_MB MAX_TOTAL_MB
+--------------- ------------------ ------------
+HOMEWORKTS		      1000	   2000
+
+1 row selected.
+
+
+PROFILE      RESOURCE_NAME		LIMIT
+------------ -------------------------- ------------
+HOMEWORKPF   FAILED_LOGIN_ATTEMPTS	3
+HOMEWORKPF   IDLE_TIME			15
+HOMEWORKPF   PASSWORD_GRACE_TIME	1
+HOMEWORKPF   PASSWORD_LIFE_TIME 	30
+HOMEWORKPF   PASSWORD_LOCK_TIME 	1
+HOMEWORKPF   SESSIONS_PER_USER		2
+
+6 rows selected.
+
+
+NAME
+--------------------------------------------------------------------------------
+VALUE
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+resource_limit
+TRUE
+
+
+1 row selected.
+
+
+USERNAME		       DEFAULT_TABLESPACE	      PROFILE	   ACCOUNT_STATUS
+------------------------------ ------------------------------ ------------ --------------------------------
+HOMEWORKU		       HOMEWORKTS		      HOMEWORKPF   OPEN
+HW_OWNER		       USERS			      DEFAULT	   OPEN
+
+2 rows selected.
+
+
+USERNAME		       TABLESPACE_NAME	 QUOTA_MB
+------------------------------ --------------- ----------
+HOMEWORKU		       HOMEWORKTS	      100
+
+1 row selected.
+
+
+GRANTEE        PRIVILEGE
+-------------- --------------------
+HOMEWORKU      CREATE PROCEDURE
+HOMEWORKU      CREATE SEQUENCE
+HOMEWORKU      CREATE SESSION
+HOMEWORKU      CREATE TABLE
+HOMEWORKU      CREATE TRIGGER
+HOMEWORK_ROLE  CREATE ANY INDEX
+HOMEWORK_ROLE  CREATE SESSION
+
+7 rows selected.
+
+
+GRANTEE        GRANTED_ROLE		      DEF
+-------------- ------------------------------ ---
+HOMEWORKU      HOMEWORK_ROLE		      YES
+
+1 row selected.
+
+
+OWNER			       TABLE_NAME		      PRIVILEGE 	   GRANTEE
+------------------------------ ------------------------------ -------------------- --------------
+HW_OWNER		       ROLE_DEMO		      DELETE		   HOMEWORK_ROLE
+HW_OWNER		       ROLE_DEMO		      INSERT		   HOMEWORK_ROLE
+HW_OWNER		       ROLE_DEMO		      SELECT		   HOMEWORK_ROLE
+HW_OWNER		       ROLE_DEMO		      UPDATE		   HOMEWORK_ROLE
+
+4 rows selected.
+
+===== Redo logs BEFORE the switch =====
+
+    GROUP#  SEQUENCE# STATUS	       ARC    SIZE_MB MEMBER
+---------- ---------- ---------------- --- ---------- --------------------------------------------------
+	 1	    4 INACTIVE	       NO	   50 /u01/app/oracle/oradata/EE/redo01.log
+	 2	    5 INACTIVE	       NO	   50 /u01/app/oracle/oradata/EE/redo02.log
+	 3	    6 CURRENT	       NO	   50 /u01/app/oracle/oradata/EE/redo03.log
+
+3 rows selected.
+
+
+System altered.
+
+===== Redo logs AFTER the switch =====
+
+    GROUP#  SEQUENCE# STATUS	       ARC    SIZE_MB MEMBER
+---------- ---------- ---------------- --- ---------- --------------------------------------------------
+	 1	    7 CURRENT	       NO	   50 /u01/app/oracle/oradata/EE/redo01.log
+	 2	    5 INACTIVE	       NO	   50 /u01/app/oracle/oradata/EE/redo02.log
+	 3	    6 ACTIVE	       NO	   50 /u01/app/oracle/oradata/EE/redo03.log
+
+3 rows selected.
+

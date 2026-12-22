@@ -5,9 +5,9 @@
 -- 1) HOMEWORKTS starts at 1,000 MB total across three datafiles.
 -- Per-file maxima add up to 2,000 MB total; each grows in 10 MB steps.
 CREATE TABLESPACE HOMEWORKTS
-  DATAFILE '/u01/app/oracle/oradata/XE/homework01.dbf' SIZE 400M AUTOEXTEND ON NEXT 10M MAXSIZE 800M,
-           '/u01/app/oracle/oradata/XE/homework02.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M,
-           '/u01/app/oracle/oradata/XE/homework03.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M
+  DATAFILE '/u01/app/oracle/oradata/EE/homework01.dbf' SIZE 400M AUTOEXTEND ON NEXT 10M MAXSIZE 800M,
+           '/u01/app/oracle/oradata/EE/homework02.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M,
+           '/u01/app/oracle/oradata/EE/homework03.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M
   EXTENT MANAGEMENT LOCAL
   SEGMENT SPACE MANAGEMENT AUTO;
 
