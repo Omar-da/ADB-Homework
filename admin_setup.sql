@@ -5,9 +5,9 @@
 -- 1) HOMEWORKTS starts at 1,000 MB total across three datafiles.
 -- Per-file maxima add up to 2,000 MB total; each grows in 10 MB steps.
 CREATE TABLESPACE HOMEWORKTS
-  DATAFILE '/u01/app/oracle/oradata/XE/homework01.dbf' SIZE 400M AUTOEXTEND ON NEXT 10M MAXSIZE 800M,
-           '/u01/app/oracle/oradata/XE/homework02.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M,
-           '/u01/app/oracle/oradata/XE/homework03.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M
+  DATAFILE '/u01/app/oracle/oradata/EE/homework01.dbf' SIZE 400M AUTOEXTEND ON NEXT 10M MAXSIZE 800M,
+           '/u01/app/oracle/oradata/EE/homework02.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M,
+           '/u01/app/oracle/oradata/EE/homework03.dbf' SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 600M
   EXTENT MANAGEMENT LOCAL
   SEGMENT SPACE MANAGEMENT AUTO;
 
@@ -22,7 +22,7 @@ CREATE PROFILE HOMEWORKPF LIMIT
   SESSIONS_PER_USER 2;
 
 -- 5) Use temporary passwords different from the SYSTEM password.
-CREATE USER HOMEWORKU IDENTIFIED BY "Replace_Homework_Password_1!"
+CREATE USER HOMEWORKU IDENTIFIED BY "Hw_Pass_1_x"
   DEFAULT TABLESPACE HOMEWORKTS
   TEMPORARY TABLESPACE TEMP
   QUOTA 100M ON HOMEWORKTS
@@ -30,7 +30,7 @@ CREATE USER HOMEWORKU IDENTIFIED BY "Replace_Homework_Password_1!"
 GRANT CREATE SESSION, CREATE TABLE TO HOMEWORKU;
 
 -- 6) Separate owner schema for the object-level DML privilege test.
-CREATE USER HW_OWNER IDENTIFIED BY "Replace_Owner_Password_1!"
+CREATE USER HW_OWNER IDENTIFIED BY "Own_Pass_1_x"
   DEFAULT TABLESPACE USERS
   TEMPORARY TABLESPACE TEMP
   QUOTA 10M ON USERS;
